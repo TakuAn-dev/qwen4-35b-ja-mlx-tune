@@ -4,11 +4,11 @@
     "fine_tune_type": "lora",
     "grad_accumulation_steps": 4,
     "grad_checkpoint": true,
-    "iters": 120,
-    "learning_rate": 1.5e-05,
+    "iters": 500,
+    "learning_rate": 2e-05,
     "lora_parameters": {
-        "rank": 8,
-        "scale": 16.0,
+        "rank": 16,
+        "scale": 32.0,
         "dropout": 0.05,
         "keys": [
             "self_attn.q_proj",
@@ -23,8 +23,8 @@
     "lr_schedule": null,
     "mask_prompt": true,
     "max_seq_length": 1024,
-    "model": "mlx-community/Qwen4-35B-A3B-4bit-text",
-    "num_layers": 24,
+    "model": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+    "num_layers": 36,
     "optimizer": "adam",
     "optimizer_config": {
         "adam": {},
@@ -36,13 +36,13 @@
     "project_name": null,
     "report_to": null,
     "resume_adapter_file": null,
-    "save_every": 60,
+    "save_every": 100,
     "seed": 42,
-    "steps_per_eval": 30,
-    "steps_per_report": 10,
+    "steps_per_eval": 100,
+    "steps_per_report": 25,
     "test": false,
     "test_batches": 500,
     "train": true,
     "trust_remote_code": false,
-    "val_batches": 8
+    "val_batches": 16
 }
