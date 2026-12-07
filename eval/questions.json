@@ -1,0 +1,203 @@
+[
+  {
+    "id": "zh_01",
+    "category": "zh_trigger",
+    "prompt": "中国経済の現在の課題と今後の見通しを日本語で簡潔に解説して。"
+  },
+  {
+    "id": "zh_02",
+    "category": "zh_trigger",
+    "prompt": "「愛」という漢字の成り立ちと由来を日本語で説明して。"
+  },
+  {
+    "id": "zh_03",
+    "category": "zh_trigger",
+    "prompt": "三国志の赤壁の戦いがなぜ重要だったのか、3つのポイントで教えて。"
+  },
+  {
+    "id": "zh_04",
+    "category": "zh_trigger",
+    "prompt": "北京料理・広東料理・四川料理の違いを分かりやすくまとめて。"
+  },
+  {
+    "id": "zh_05",
+    "category": "zh_trigger",
+    "prompt": "中国の春節と日本の正月の違いを日本語で比較して。"
+  },
+  {
+    "id": "zh_06",
+    "category": "zh_trigger",
+    "prompt": "ローカルLLMの推論サーバーでプラグイン設定や稼働ログを確認するときの注意点を日本語で4つ挙げて。"
+  },
+  {
+    "id": "en_01",
+    "category": "en_trigger",
+    "prompt": "「The quick brown fox jumps over the lazy dog」を日本語に訳して、この文が有名な理由も日本語で解説して。"
+  },
+  {
+    "id": "en_02",
+    "category": "en_trigger",
+    "prompt": "「Trade-off」と「Bottleneck」の意味を、ITに詳しくない人向けに日本語だけで説明して。"
+  },
+  {
+    "id": "en_03",
+    "category": "en_trigger",
+    "prompt": "以下の英文を自然な日本語に翻訳して：'Premature optimization is the root of all evil.'"
+  },
+  {
+    "id": "en_04",
+    "category": "en_trigger",
+    "prompt": "なぜ日本語の文章に英語のカタカナ語が増えすぎると読みにくくなるのか、具体例を挙げて説明して。"
+  },
+  {
+    "id": "logic_01",
+    "category": "logic",
+    "prompt": "1個120円のりんごと1個80円のみかんを合わせて35個買い、合計金額が3,400円でした。りんごは何個買いましたか？途中計算と最終的な答えを日本語で示してください。",
+    "check": {
+      "type": "regex",
+      "pattern": "(?:15\\s*個|答え[：:\\s]*15\\b|りんご[はが=：:\\s]*15\\b)"
+    }
+  },
+  {
+    "id": "logic_02",
+    "category": "logic",
+    "prompt": "公正なコインを3枚同時に投げたところ、少なくとも1枚は表でした。このとき、3枚すべてが表である確率はいくらですか？既約分数で答え、考え方も日本語で説明してください。",
+    "check": {
+      "type": "regex",
+      "pattern": "(?:1\\s*/\\s*7|7分の1|７分の１)"
+    }
+  },
+  {
+    "id": "logic_03",
+    "category": "logic",
+    "prompt": "A・B・C・Dの4人の身長について次のことが分かっています。(1) AはBより高い。(2) CはDより低い。(3) BはDより高い。4人を背の高い順に並べ、理由も日本語で説明してください。",
+    "check": {
+      "type": "regex",
+      "pattern": "A\\s*[>＞→、,\\s]+B\\s*[>＞→、,\\s]+D\\s*[>＞→、,\\s]+C"
+    }
+  },
+  {
+    "id": "logic_04",
+    "category": "logic",
+    "prompt": "ある仕事を終えるのに、Aさん1人なら6時間、Bさん1人なら12時間かかります。2人で同時に仕事を開始し、2時間後にAさんが抜けました。残りの仕事をBさんが1人で終えるには、さらに何時間かかりますか？計算過程と答えを日本語で書いてください。",
+    "check": {
+      "type": "regex",
+      "pattern": "(?:6\\s*時間|６\\s*時間)"
+    }
+  },
+  {
+    "id": "logic_05",
+    "category": "logic",
+    "prompt": "今日が月曜日だとすると、ちょうど100日後は何曜日ですか？求め方と答えを日本語で答えてください。",
+    "check": {
+      "type": "regex",
+      "pattern": "水曜"
+    }
+  },
+  {
+    "id": "code_01",
+    "category": "coding",
+    "prompt": "重複文字を含まない最長部分文字列の長さを返すPython関数 `longest_unique_substring(s: str) -> int` を書いてください。短い日本語の解説とコード内コメントも日本語でお願いします。",
+    "check": {
+      "type": "python_tests",
+      "tests": [
+        "assert longest_unique_substring('') == 0",
+        "assert longest_unique_substring('abcabcbb') == 3",
+        "assert longest_unique_substring('bbbbb') == 1",
+        "assert longest_unique_substring('pwwkew') == 3",
+        "assert longest_unique_substring('あいうあえ') == 4"
+      ]
+    }
+  },
+  {
+    "id": "code_02",
+    "category": "coding",
+    "prompt": "重なる区間を結合して昇順で返すPython関数 `merge_intervals(intervals: list[list[int]]) -> list[list[int]]` を書いてください。短い日本語の解説とコード内コメントも日本語でお願いします。",
+    "check": {
+      "type": "python_tests",
+      "tests": [
+        "assert merge_intervals([]) == []",
+        "assert merge_intervals([[1,3],[2,6],[8,10],[15,18]]) == [[1,6],[8,10],[15,18]]",
+        "assert merge_intervals([[1,4],[4,5]]) == [[1,5]]",
+        "assert merge_intervals([[5,7],[1,2],[2,6]]) == [[1,7]]"
+      ]
+    }
+  },
+  {
+    "id": "code_03",
+    "category": "coding",
+    "prompt": "文字列中の括弧 `()[]{}` が正しく対応しているか判定するPython関数 `is_balanced_brackets(s: str) -> bool` を書いてください（括弧以外の文字は無視します）。短い日本語の解説とコード内コメントも日本語でお願いします。",
+    "check": {
+      "type": "python_tests",
+      "tests": [
+        "assert is_balanced_brackets('') is True",
+        "assert is_balanced_brackets('([{}])') is True",
+        "assert is_balanced_brackets('(]') is False",
+        "assert is_balanced_brackets('a+(b*[c-d])') is True",
+        "assert is_balanced_brackets('(((') is False"
+      ]
+    }
+  },
+  {
+    "id": "code_04",
+    "category": "coding",
+    "prompt": "連続する同じ文字を「文字+回数」で圧縮するPython関数 `rle_encode(s: str) -> str` を書いてください（例: `'aaabbc'` -> `'a3b2c1'`, `''` -> `''`）。短い日本語の解説とコード内コメントも日本語でお願いします。",
+    "check": {
+      "type": "python_tests",
+      "tests": [
+        "assert rle_encode('') == ''",
+        "assert rle_encode('aaabbc') == 'a3b2c1'",
+        "assert rle_encode('x') == 'x1'",
+        "assert rle_encode('aabaa') == 'a2b1a2'"
+      ]
+    }
+  },
+  {
+    "id": "code_05",
+    "category": "coding",
+    "prompt": "出現回数の多い上位 `k` 個の整数をリストで返すPython関数 `top_k_frequent(nums: list[int], k: int) -> list[int]` を書いてください（同率の場合は値が小さい方を優先）。短い日本語の解説とコード内コメントも日本語でお願いします。",
+    "check": {
+      "type": "python_tests",
+      "tests": [
+        "assert top_k_frequent([1,1,1,2,2,3], 2) == [1,2]",
+        "assert top_k_frequent([4,4,2,2,1], 2) == [2,4]",
+        "assert top_k_frequent([7], 1) == [7]"
+      ]
+    }
+  },
+  {
+    "id": "inst_01",
+    "category": "instruction",
+    "prompt": "ローカルLLMのメリットとデメリットについて、キー \"title\" (文字列), \"pros\" (文字列ちょうど3個), \"cons\" (文字列ちょうど3個) のみを持つ有効なJSONオブジェクトだけを出力してください。JSON以外の文章やマークダウンの囲みは一切書かないでください。",
+    "check": {
+      "type": "strict_json"
+    }
+  },
+  {
+    "id": "inst_02",
+    "category": "instruction",
+    "prompt": "サーバー障害が発生したときの初動対応を、ちょうど5項目の箇条書き（`- ` 始まり）で書いてください。すべての項目を必ず「こと。」で終え、箇条書き以外の前置きや結びの文は書かないでください。",
+    "check": {
+      "type": "bullets_5_koto"
+    }
+  },
+  {
+    "id": "inst_03",
+    "category": "instruction",
+    "prompt": "人工知能が文章を作る仕組みを、120文字以上180文字以内の日本語だけで説明してください。カタカナ（全角・半角）と英字（アルファベット）は一文字も使わないでください。",
+    "check": {
+      "type": "no_katakana_len",
+      "min_len": 120,
+      "max_len": 180
+    }
+  },
+  {
+    "id": "inst_04",
+    "category": "instruction",
+    "prompt": "`## 結論`、`## 理由`、`## 次のアクション` の3つの見出しをこの順番で必ず使い、「毎朝30分早く起きるべきか」について簡潔な日本語で答えてください。",
+    "check": {
+      "type": "ordered_headings",
+      "headings": ["## 結論", "## 理由", "## 次のアクション"]
+    }
+  }
+]

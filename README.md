@@ -127,11 +127,63 @@ mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-oQ4e-mtp \
 │   ├── lora_config_v2.yaml        # （参考）QLoRA v2 設定
 │   ├── build_sft_dataset.py       # （参考）v2 SFT データセット構築
 │   └── patch_mlx_lm_head_nozh.py  # （参考）lm_head ゼロ化パッチ単体
+├── eval/
+│   ├── questions.json             # 24問ベンチマーク（中韓混入誘発 / 論理 / コード / 指示追従）
+│   ├── run_eval.py                # リークスキャン＋自動採点ハーネス（標準ライブラリのみ）
+│   └── prompts/
+│       └── en_think_ja_out.txt    # 英語思考・日本語出力プロンプト
 └── adapters/
     └── qwen4-ja-v3-iter100/       # LoRA アダプタ単体（rank 16・全36層）
         ├── adapter_config.json
         └── adapters.safetensors
 ```
+
+## 2026-12-07 追記：LoRA 再学習なし（GGUF `nozh` 単体 ＋ 英語思考 ＋ 公式サンプラー）での検証結果
+
+GGUF 版（`unsloth/Qwen4-35B-A3B-GGUF` の `UD-Q4_K_XL`）に `nozh` パッチ
+（`output.weight` の中国語系トークンゼロ化、LoRA なし）を当てただけで、
+追加学習なしに日本語 purity を大幅に改善できることを 24問ベンチマークで確認しました。
+
+### Step 1 → Step 2A の比較
+
+| 条件 | クリーン率 | 非JIS簡体字・ハングル混入 | 賢さ自動採点 | 平均応答時間 |
+|---|---|---|---|---|
+| Step 1: 無改造 baseline（指示なし / default） | 12.5% (3/24) | あり（簡体字・ハングル多数） | 13/14 | 11.52s |
+| Step 1: 英語思考プロンプト + `min_p=0.05` | 41.7% (10/24) | 残存（簡体字 9問・ハングル 3問） | 13/14 | 8.93s |
+| **Step 2A: `nozh` 単体 + 英語思考 + 公式サンプラー** | **83.3% (20/24)** | **全72応答で 0** | **14/14 維持** | **8.00s** |
+
+- 賢さ（論理5 / コード5 / 指示追従4）は全条件で満点 14/14 を維持。再学習なしでも能力劣化なし。
+- 空返答も 0件（24/24 有効回答）。
+
+### 推奨設定（GGUF `nozh` 単体）
+
+```
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+min_p = 0.05
+presence_penalty = 0.3
+```
+
+プロンプト方針: `<think>`（内部思考）は英語、最終返答のみ自然な日本語。
+英語思考プロンプトは `eval/prompts/en_think_ja_out.txt` を参照してください。
+
+### 再現手順
+
+```bash
+python eval/run_eval.py --name step2a_nozh_official \
+  --system-prompt-file eval/prompts/en_think_ja_out.txt \
+  --temperature 0.7 --top-p 0.8 --top-k 20 --min-p 0.05 --presence-penalty 0.3
+```
+
+`eval/questions.json`（全24問）と `eval/run_eval.py`（リークスキャン＋自動採点、
+標準ライブラリのみ）を同梱しています。OpenAI 互換エンドポイント
+（既定 `http://127.0.0.1:8080/v1/chat/completions`）に対して実行します。
+
+### クレジット（GGUF 検証）
+
+- 元モデル: [`unsloth/Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
+- `nozh` パッチ元: [`mattyatea/Qwen4-35B-A3B-UD-IQ4_XS-JA-NoZhLeak-GGUF`](https://huggingface.co/mattyatea/Qwen4-35B-A3B-UD-IQ4_XS-JA-NoZhLeak-GGUF)
 
 ## クレジット / Credits
 
